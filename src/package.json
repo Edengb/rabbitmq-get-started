@@ -1,0 +1,26 @@
+{
+  "name": "src",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "producer.js",
+  "scripts": {
+    "start:producer": "node --env-file=.env  new_task",
+    "start:single:consumer": "node --env-file=.env task_queue",
+    "start:multiple:consumer:3": "pm2 flush & pm2 delete all  & pm2 start  task_queue.js  -i 3 --node-args='--env-file=.env' & pm2 logs task_queue --lines 50",
+    "delete:all:consumer": "pm2 delete all"
+  },
+  "dependencies": {
+    "amqplib": "^2.0.1",
+    "pm2": "^7.0.1"
+  },
+  "overrides": {
+    "pm2": {
+      "js-yaml": "^4.1.0",
+      "ws": "^8.18.0",
+      "uuid": "^11.0.0"
+    }
+  }
+}
