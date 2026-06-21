@@ -1,0 +1,16 @@
+{
+  "name": "src",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "producer.js",
+  "scripts": {
+    "start:producer": "node --env-file=.env producer",
+    "start:consumer": "node --env-file=.env ./consumer"
+  },
+  "dependencies": {
+    "amqplib": "^2.0.1"
+  }
+}
