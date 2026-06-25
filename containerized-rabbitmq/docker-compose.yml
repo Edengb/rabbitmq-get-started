@@ -1,0 +1,18 @@
+services:
+  rabbitmq-sandbox:
+    build: .
+    container_name: rabbitmq-sandbox
+    restart: always
+    
+    # Expose ports to your host machine
+    ports:
+      - "5672:5672"     # AMQP protocol port (your host apps connect here)
+      - "15672:15672"   # RabbitMQ Dashboard UI
+      
+    volumes:
+      # Strictly data persistence for your queues, exchanges, and users
+      - ${USERPROFILE}/.sandbox-cache/rabbitmq-data:/var/lib/rabbitmq
+      
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
